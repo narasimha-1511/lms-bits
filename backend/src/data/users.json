@@ -5,5 +5,12 @@
     "passwordHash": "$2a$10$vIz31dpjFLr/mvnflXhlguN920aX9c5bv8En7BnvqLMjCfInqho7m",
     "name": "narasimha",
     "role": "student"
+  },
+  {
+    "id": "u_1772559718524_yvphvpj",
+    "email": "devil@devil.com",
+    "passwordHash": "$2a$10$W4c6P/D1m8XdjGUdgO.9de3E7uaIPB9iHpeDrrZSnNoEeXdf5f4Qa",
+    "name": "devil",
+    "role": "instructor"
   }
 ]

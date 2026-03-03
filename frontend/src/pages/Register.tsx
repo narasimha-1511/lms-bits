@@ -7,6 +7,7 @@ export function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [role, setRole] = useState<'student' | 'instructor'>('student');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ export function Register() {
         email,
         password,
         name: name.trim() || undefined,
+        role,
       });
       setAuthToken(data.token);
       setAuth(data.token, data.user);
@@ -68,6 +70,29 @@ export function Register() {
               required
               autoComplete="email"
             />
+          </div>
+          <div className="form-group">
+            <label>I am a</label>
+            <div className="role-select">
+              <label className="role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  checked={role === 'student'}
+                  onChange={() => setRole('student')}
+                />
+                Student
+              </label>
+              <label className="role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  checked={role === 'instructor'}
+                  onChange={() => setRole('instructor')}
+                />
+                Instructor (Admin)
+              </label>
+            </div>
           </div>
           <div className="form-group">
             <label htmlFor="reg-password">Password (min 6 characters)</label>

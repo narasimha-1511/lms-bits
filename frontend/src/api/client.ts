@@ -68,3 +68,65 @@ export async function deleteVideo(publicId: string) {
   const encoded = encodeURIComponent(publicId);
   await api.delete(`/api/videos/${encoded}`);
 }
+
+// Courses
+export interface Course {
+  id: string;
+  title: string;
+  description: string;
+  instructorId: string;
+  createdAt: string;
+}
+
+export interface CourseVideo {
+  id: string;
+  courseId: string;
+  publicId: string;
+  url: string;
+  title: string;
+  duration?: number;
+  order?: number;
+}
+
+export interface CourseDetailResponse {
+  course: Course;
+  videos: CourseVideo[];
+  enrolled: boolean;
+}
+
+export async function listCourses(instructorId?: string) {
+  const params = instructorId ? { instructorId } : {};
+  const { data } = await api.get<{ courses: Course[] }>('/api/courses', { params });
+  return data.courses;
+}
+
+export async function getCourse(id: string) {
+  const { data } = await api.get<CourseDetailResponse>(`/api/courses/${id}`);
+  return data;
+}
+
+export async function createCourse(title: string, description: string) {
+  const { data } = await api.post<{ course: Course }>('/api/courses', { title, description });
+  return data.course;
+}
+
+export async function getMyEnrollments() {
+  const { data } = await api.get<{ courses: Course[] }>('/api/enrollments/my-courses');
+  return data.courses;
+}
+
+export async function enrollInCourse(courseId: string) {
+  await api.post(`/api/courses/${courseId}/enroll`);
+}
+
+export async function uploadCourseVideo(courseId: string, file: File, title?: string) {
+  const formData = new FormData();
+  formData.append('video', file);
+  if (title) formData.append('title', title);
+  const { data } = await api.post<{ video: CourseVideo }>(
+    `/api/courses/${courseId}/videos`,
+    formData,
+    { headers: { 'Content-Type': 'multipart/form-data' } }
+  );
+  return data;
+}

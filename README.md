@@ -30,8 +30,10 @@ lms-bits/
 
 - **Stack:** Node.js, Express, Cloudinary, Multer.
 - **Endpoints:**
-  - **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (JWT).
-  - **Videos:** `POST /api/videos/upload`, `GET /api/videos`, `DELETE /api/videos/:publicId`.
+  - **Auth:** `POST /api/auth/register` (body: email, password, name?, role?: `student`|`instructor`), `POST /api/auth/login`, `GET /api/auth/me` (JWT).
+  - **Courses:** `GET /api/courses`, `GET /api/courses/:id` (course + videos + enrolled), `POST /api/courses` (instructor), `POST /api/courses/:id/enroll` (student), `POST /api/courses/:id/videos` (instructor, multipart).
+  - **Enrollments:** `GET /api/enrollments/my-courses` (my enrolled courses).
+  - **Videos (legacy):** `POST /api/videos/upload`, `GET /api/videos`, `DELETE /api/videos/:publicId`.
   - `GET /api/health` – health check.
 
 ### Setup
@@ -66,7 +68,10 @@ lms-bits/
 ## Frontend
 
 - **Stack:** React 19, Vite 7, TypeScript, React Router, Axios.
-- **Pages:** Home, Videos, Video Player, Upload, Login, Register. Upload is protected (login required). Header shows Login/Sign up or “Hi, name” + Logout.
+- **Roles:** **Student** and **Instructor (Admin)**. On sign up, choose “Student” or “Instructor (Admin)”.
+- **Student:** Browse Courses → open a course → Enroll → see **Course content** (videos). **My Courses** lists enrolled courses; open one to view and play videos.
+- **Instructor:** **My Courses** lists courses you teach; **Create Course** to add a new course. Open a course to **Add video** (upload to Cloudinary) and manage content. Students see these courses under Browse Courses.
+- **Pages:** Home, Browse Courses, My Courses, Course detail (content + enroll / add video), Course video player, Login, Register. Header shows role (student/instructor), Login/Sign up or name + Logout.
 
 ### Setup
 
@@ -84,6 +89,9 @@ lms-bits/
 
 - Terminal 1: `cd backend && npm install && npm run dev`
 - Terminal 2: `cd frontend && npm install && npm run dev`
-- Open `http://localhost:5173` → **Sign up** or **Login** → **Upload** a video → **Videos** → play.
+- Open `http://localhost:5173` → **Sign up** (choose Student or Instructor) → **Login**.
 
-Videos are stored in Cloudinary and streamed from there in the frontend.
+- **As Instructor:** **Create Course** → open the course → **Add video** (upload). Course appears under **Browse Courses**.
+- **As Student:** **Browse Courses** → open a course → **Enroll in this course** → **Course content** lists videos; click to play. **My Courses** shows your enrolled courses and their content.
+
+Videos are stored in Cloudinary and streamed in the frontend.

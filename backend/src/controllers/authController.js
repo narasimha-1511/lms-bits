@@ -10,13 +10,14 @@ function signToken(payload) {
 
 export async function register(req, res) {
   try {
-    const { email, password, name, role } = req.body;
+    const { email, password, name, role: reqRole } = req.body;
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
     if (password.length < 6) {
       return res.status(400).json({ error: 'Password must be at least 6 characters' });
     }
+    const role = reqRole === 'instructor' ? 'instructor' : 'student';
     const user = await userService.createUser({ email, password, name, role });
     const token = signToken({ id: user.id, email: user.email, role: user.role });
     return res.status(201).json({

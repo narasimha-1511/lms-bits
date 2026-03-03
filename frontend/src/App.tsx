@@ -3,9 +3,11 @@ import { AuthProvider } from './context/AuthContext';
 import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Home } from './pages/Home';
-import { Videos } from './pages/Videos';
-import { VideoPlayer } from './pages/VideoPlayer';
-import { Upload } from './pages/Upload';
+import { BrowseCourses } from './pages/BrowseCourses';
+import { CourseDetail } from './pages/CourseDetail';
+import { MyCourses } from './pages/MyCourses';
+import { CreateCourse } from './pages/CreateCourse';
+import { CourseVideoPlayer } from './pages/CourseVideoPlayer';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import './App.css';
@@ -17,9 +19,11 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="videos" element={<Videos />} />
-            <Route path="videos/play/:publicId" element={<VideoPlayer />} />
-            <Route path="upload" element={<ProtectedRoute><Upload /></ProtectedRoute>} />
+            <Route path="courses" element={<BrowseCourses />} />
+            <Route path="courses/new" element={<ProtectedRoute><CreateCourse /></ProtectedRoute>} />
+            <Route path="courses/:id" element={<CourseDetail />} />
+            <Route path="courses/:courseId/play/:publicId" element={<CourseVideoPlayer />} />
+            <Route path="my-courses" element={<ProtectedRoute><MyCourses /></ProtectedRoute>} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
           </Route>
