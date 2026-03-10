@@ -8,6 +8,8 @@ import { CourseDetail } from './pages/CourseDetail';
 import { MyCourses } from './pages/MyCourses';
 import { CreateCourse } from './pages/CreateCourse';
 import { CourseVideoPlayer } from './pages/CourseVideoPlayer';
+import { QuizEditor } from './pages/QuizEditor';
+import { Bookmarks } from './pages/Bookmarks';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import './App.css';
@@ -23,7 +25,9 @@ function App() {
             <Route path="courses/new" element={<ProtectedRoute><CreateCourse /></ProtectedRoute>} />
             <Route path="courses/:id" element={<CourseDetail />} />
             <Route path="courses/:courseId/play/:publicId" element={<CourseVideoPlayer />} />
+            <Route path="courses/:courseId/videos/:videoId/quiz-editor" element={<ProtectedRoute><QuizEditor /></ProtectedRoute>} />
             <Route path="my-courses" element={<ProtectedRoute><MyCourses /></ProtectedRoute>} />
+            <Route path="bookmarks" element={<ProtectedRoute><Bookmarks /></ProtectedRoute>} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
           </Route>

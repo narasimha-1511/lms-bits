@@ -39,6 +39,10 @@ export function Login() {
   return (
     <section className="auth-page">
       <div className="auth-card">
+        <div className="auth-logo">
+          <span className="auth-logo-icon">S</span>
+          SkillNest
+        </div>
         <h2>Welcome back</h2>
         <p className="auth-subtitle">Sign in to your account</p>
         <form onSubmit={handleSubmit} className="auth-form">
@@ -61,18 +65,18 @@ export function Login() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Enter your password"
               required
               autoComplete="current-password"
             />
           </div>
           {error && <p className="form-error">{error}</p>}
           <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-            {loading ? 'Signing in…' : 'Sign in'}
+            {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
         <p className="auth-switch">
-          Don’t have an account? <Link to="/register">Create one</Link>
+          Don't have an account? <Link to="/register">Create one</Link>
         </p>
       </div>
     </section>

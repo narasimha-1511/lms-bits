@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { api, setAuthToken, getMe, type AuthUser } from '../api/client';
 
-const TOKEN_KEY = 'lms_token';
+const TOKEN_KEY = 'skillnest_token';
 
 interface AuthState {
   user: AuthUser | null;

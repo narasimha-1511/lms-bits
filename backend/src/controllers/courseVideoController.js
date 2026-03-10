@@ -11,7 +11,7 @@ export async function uploadVideo(req, res) {
   const { courseId } = req.params;
   const course = await courseService.getCourseById(courseId);
   if (!course) return res.status(404).json({ error: 'Course not found' });
-  if (course.instructorId !== req.auth.id) {
+  if (course.instructorId.toString() !== req.auth.id) {
     return res.status(403).json({ error: 'Not your course' });
   }
 

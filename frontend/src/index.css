@@ -1,29 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Layout */
+  --sidebar-width: 260px;
+
+  /* Colors - Light dashboard theme */
+  --bg-main: #F8F9FC;
+  --bg-sidebar: #1E1E2D;
+  --bg-sidebar-hover: #2A2A3C;
+  --bg-sidebar-active: #6C5CE7;
+  --bg-card: #FFFFFF;
+  --bg-input: #F1F3F9;
+
+  /* Text */
+  --text-primary: #1E1E2D;
+  --text-secondary: #6B7280;
+  --text-sidebar: #A2A5B9;
+  --text-sidebar-active: #FFFFFF;
+  --text-white: #FFFFFF;
+
+  /* Accents */
+  --primary: #6C5CE7;
+  --primary-hover: #5A4BD1;
+  --primary-light: rgba(108, 92, 231, 0.1);
+
+  /* Pastel palette */
+  --mint: #E8F5E9;
+  --mint-dark: #66BB6A;
+  --purple: #F3E5F5;
+  --purple-dark: #AB47BC;
+  --yellow: #FFF9C4;
+  --yellow-dark: #FDD835;
+  --blue: #E3F2FD;
+  --blue-dark: #42A5F5;
+  --pink: #FCE4EC;
+  --pink-dark: #EC407A;
+  --orange: #FFF3E0;
+  --orange-dark: #FFA726;
+
+  /* Borders & shadows */
+  --border: #E5E7EB;
+  --border-light: #F0F0F5;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Misc */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --error: #EF4444;
+  --success: #22C55E;
+
+  /* Typography */
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   font-weight: 400;
-  color: #e2e8f0;
-  background: #0f172a;
+  color: var(--text-primary);
+  background: var(--bg-main);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  --bg: #0f172a;
-  --bg-elevated: #1e293b;
-  --bg-card: rgba(30, 41, 59, 0.6);
-  --border: rgba(148, 163, 184, 0.15);
-  --text: #e2e8f0;
-  --text-muted: #94a3b8;
-  --accent: #f59e0b;
-  --accent-hover: #fbbf24;
-  --accent-soft: rgba(245, 158, 11, 0.15);
-  --success: #34d399;
-  --error: #f87171;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
-  --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
 }
 
 * {
@@ -34,8 +72,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: var(--gradient-hero);
-  background-attachment: fixed;
+  background: var(--bg-main);
 }
 
 #root {
@@ -44,13 +81,13 @@ body {
 
 a {
   font-weight: 500;
-  color: var(--accent);
+  color: var(--primary);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--primary-hover);
 }
 
 button {
@@ -63,13 +100,14 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 h1, h2, h3 {
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .spinner {
@@ -77,7 +115,7 @@ h1, h2, h3 {
   width: 1.25rem;
   height: 1.25rem;
   border: 2px solid var(--border);
-  border-top-color: var(--accent);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   margin-right: 0.5rem;
