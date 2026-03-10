@@ -1,6 +1,5 @@
 import jwt from 'jsonwebtoken';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'lms-bits-dev-secret-change-in-production';
+import { config } from '../config/env.js';
 
 export function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;
@@ -9,7 +8,7 @@ export function authMiddleware(req, res, next) {
     return res.status(401).json({ error: 'Authentication required' });
   }
   try {
-    const payload = jwt.verify(token, JWT_SECRET);
+    const payload = jwt.verify(token, config.jwtSecret);
     req.auth = payload;
     next();
   } catch {

@@ -45,8 +45,12 @@ export function Register() {
   return (
     <section className="auth-page">
       <div className="auth-card">
+        <div className="auth-logo">
+          <span className="auth-logo-icon">S</span>
+          SkillNest
+        </div>
         <h2>Create account</h2>
-        <p className="auth-subtitle">Join LMS Bits to get started</p>
+        <p className="auth-subtitle">Join SkillNest to get started</p>
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
             <label htmlFor="reg-name">Name (optional)</label>
@@ -90,7 +94,7 @@ export function Register() {
                   checked={role === 'instructor'}
                   onChange={() => setRole('instructor')}
                 />
-                Instructor (Admin)
+                Instructor
               </label>
             </div>
           </div>
@@ -101,7 +105,7 @@ export function Register() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Create a password"
               required
               minLength={6}
               autoComplete="new-password"
@@ -109,7 +113,7 @@ export function Register() {
           </div>
           {error && <p className="form-error">{error}</p>}
           <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-            {loading ? 'Creating account…' : 'Create account'}
+            {loading ? 'Creating account...' : 'Create account'}
           </button>
         </form>
         <p className="auth-switch">

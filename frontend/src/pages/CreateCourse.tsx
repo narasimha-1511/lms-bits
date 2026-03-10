@@ -34,8 +34,8 @@ export function CreateCourse() {
 
   return (
     <section className="create-course-page">
-      <h2>Create course</h2>
-      <form onSubmit={handleSubmit} className="upload-form create-course-form">
+      <h2>Create Course</h2>
+      <form onSubmit={handleSubmit} className="create-course-form">
         <div className="form-group">
           <label htmlFor="course-title">Title</label>
           <input
@@ -53,13 +53,13 @@ export function CreateCourse() {
             id="course-desc"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Brief description"
+            placeholder="Brief description of the course"
             rows={4}
           />
         </div>
         {error && <p className="form-error">{error}</p>}
         <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? 'Creating…' : 'Create course'}
+          {loading ? 'Creating...' : 'Create Course'}
         </button>
       </form>
     </section>

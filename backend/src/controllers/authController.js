@@ -1,11 +1,9 @@
 import jwt from 'jsonwebtoken';
+import { config } from '../config/env.js';
 import * as userService from '../services/userService.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'lms-bits-dev-secret-change-in-production';
-const JWT_EXPIRY = process.env.JWT_EXPIRY || '7d';
-
 function signToken(payload) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRY });
+  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiry });
 }
 
 export async function register(req, res) {

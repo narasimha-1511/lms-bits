@@ -50,7 +50,7 @@ export async function updateCourse(req, res) {
   try {
     const course = await courseService.getCourseById(req.params.id);
     if (!course) return res.status(404).json({ error: 'Course not found' });
-    if (course.instructorId !== req.auth.id) {
+    if (course.instructorId.toString() !== req.auth.id) {
       return res.status(403).json({ error: 'Not your course' });
     }
     const updated = await courseService.updateCourse(

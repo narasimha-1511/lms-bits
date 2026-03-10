@@ -7,6 +7,9 @@ import videoRoutes from './routes/videoRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import courseRoutes from './routes/courseRoutes.js';
 import enrollmentRoutes from './routes/enrollmentRoutes.js';
+import quizRoutes from './routes/quizRoutes.js';
+import noteRoutes from './routes/noteRoutes.js';
+import bookmarkRoutes from './routes/bookmarkRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,9 +25,12 @@ app.use('/api/auth', authRoutes);
 app.use('/api/videos', videoRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
+app.use('/api/quizzes', quizRoutes);
+app.use('/api/notes', noteRoutes);
+app.use('/api/bookmarks', bookmarkRoutes);
 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', message: 'LMS Backend running' });
+  res.json({ status: 'ok', message: 'SkillNest Backend running' });
 });
 
 app.use((err, _req, res, _next) => {
