@@ -15,7 +15,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 
-app.use(cors({ origin: config.frontendUrl, credentials: true }));
+const allowedOrigins = [config.frontendUrl, 'https://edu-portal-613.emergent.host'].filter(Boolean);
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    cb(new Error('CORS not allowed'));
+  },
+  credentials: true,
+}));
 app.use(express.json());
 
 const uploadsDir = path.join(__dirname, '../uploads');
@@ -31,6 +38,12 @@ app.use('/api/bookmarks', bookmarkRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', message: 'SkillNest Backend running' });
+});
+
+const frontendDist = path.join(__dirname, '../../frontend/dist');
+app.use(express.static(frontendDist));
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(frontendDist, 'index.html'));
 });
 
 app.use((err, _req, res, _next) => {
